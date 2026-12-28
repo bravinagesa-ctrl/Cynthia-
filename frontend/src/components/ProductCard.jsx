@@ -1,28 +1,25 @@
 import { kes } from "../api.js";
 
-export default function ProductCard({ product, onOpen }) {
-  const { title, price, images, category, top_bid, is_sold, featured, bid_count } = product;
+export default function ProductCard({ product, onOpen, onAdd, onWishlist, wished }) {
+  const { title, price, images, category, top_bid, is_sold, featured, bid_count, allow_orders } = product;
   return (
-    <article className={`tag ${is_sold ? "tag--sold" : ""}`}>
-      <button className="tag__btn" onClick={() => onOpen(product)} aria-label={`Open ${title}`}>
-        <span className="tag__hole" aria-hidden="true" />
-        <div className="tag__photo">
-          {images[0] ? <img src={images[0]} alt={title} loading="lazy" /> : <span className="tag__noimg">No photo yet</span>}
-          {featured && !is_sold && <span className="sticker sticker--new">Just in</span>}
-          {is_sold && <span className="sticker sticker--sold">Sold</span>}
-        </div>
-        <div className="tag__body">
-          {category && <p className="tag__cat">{category}</p>}
-          <h3>{title}</h3>
-          <div className="tag__prices">
-            <span className="tag__price">{kes(price)}</span>
-            {top_bid ? (
-              <span className="tag__bid">Top bid {kes(top_bid)}{bid_count > 1 ? ` (${bid_count} bids)` : ""}</span>
-            ) : (
-              !is_sold && <span className="tag__bid tag__bid--empty">No bids yet</span>
-            )}
-          </div>
-        </div>
+    <article className={`store-card ${is_sold ? "store-card--sold" : ""}`}>
+      <div className="store-card__media">
+        <button type="button" className="store-card__image" onClick={() => onOpen(product)} aria-label={`View ${title}`}>
+          {images[0] ? <img src={images[0]} alt={title} loading="lazy" /> : <span className="store-card__placeholder">{title?.slice(0, 1)}</span>}
+        </button>
+        {featured && !is_sold && <span className="store-card__badge">New</span>}
+        {is_sold && <span className="store-card__badge store-card__badge--sold">Sold</span>}
+        {!is_sold && <button type="button" className={wished ? "store-card__wish store-card__wish--active" : "store-card__wish"} onClick={() => onWishlist(product)} aria-label={wished ? `Remove ${title} from wishlist` : `Save ${title}`}>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill={wished ? "currentColor" : "none"} stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg>
+        </button>}
+        {!is_sold && allow_orders && <button type="button" className="store-card__quick" onClick={() => onAdd(product)}>Quick add</button>}
+      </div>
+      <button type="button" className="store-card__copy" onClick={() => onOpen(product)}>
+        {category && <span>{category}</span>}
+        <h3>{title}</h3>
+        <div><strong>{kes(price)}</strong>{top_bid && <small>{kes(top_bid)} top bid</small>}</div>
+        {bid_count > 0 && <p>{bid_count} bid{bid_count === 1 ? "" : "s"}</p>}
       </button>
     </article>
   );

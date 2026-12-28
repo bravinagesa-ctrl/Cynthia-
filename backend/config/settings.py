@@ -57,6 +57,8 @@ CORS_ALLOWED_ORIGINS = [
         "http://localhost:5173,http://localhost:5174",
     ).split(",")
 ]
+CORS_ALLOW_CREDENTIALS = True
+SESSION_COOKIE_SAMESITE = "Lax"
 
 REST_FRAMEWORK = {
     "DEFAULT_AUTHENTICATION_CLASSES": [],
@@ -70,3 +72,4 @@ TELEGRAM_BOT_TOKEN = os.getenv("TELEGRAM_BOT_TOKEN", "")
 TELEGRAM_CHAT_ID = os.getenv("TELEGRAM_CHAT_ID", "")
 OWNER_WHATSAPP = os.getenv("OWNER_WHATSAPP", "")
 SITE_URL = os.getenv("SITE_URL", "http://localhost:8000")
+SHOP_ADMIN_PASSWORD = os.getenv("SHOP_ADMIN_PASSWORD", "@admin123")

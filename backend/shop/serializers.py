@@ -43,6 +43,45 @@ class CategorySerializer(serializers.ModelSerializer):
         fields = ["id", "name"]
 
 
+class ProductAdminSerializer(serializers.ModelSerializer):
+    category = serializers.PrimaryKeyRelatedField(
+        queryset=Category.objects.all(), allow_null=True, required=False
+    )
+
+    class Meta:
+        model = Product
+        fields = [
+            "id", "title", "description", "category", "price", "allow_bids",
+            "allow_orders", "min_raise", "stock", "featured", "is_sold",
+            "is_visible", "image", "image2", "image3", "created_at",
+        ]
+        read_only_fields = ["id", "created_at"]
+
+
+class OrderAdminSerializer(serializers.ModelSerializer):
+    product_title = serializers.CharField(source="product.title", read_only=True)
+
+    class Meta:
+        model = Order
+        fields = [
+            "id", "product", "product_title", "name", "phone", "quantity",
+            "location", "note", "status", "created_at",
+        ]
+        read_only_fields = ["id", "product_title", "created_at"]
+
+
+class BidAdminSerializer(serializers.ModelSerializer):
+    product_title = serializers.CharField(source="product.title", read_only=True)
+
+    class Meta:
+        model = Bid
+        fields = [
+            "id", "product", "product_title", "name", "phone", "amount",
+            "note", "status", "created_at",
+        ]
+        read_only_fields = ["id", "product_title", "created_at"]
+
+
 class OrderSerializer(serializers.ModelSerializer):
     website = serializers.CharField(write_only=True, required=False, allow_blank=True)  # honeypot
 
